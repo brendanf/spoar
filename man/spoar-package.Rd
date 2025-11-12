@@ -6,10 +6,7 @@
 \alias{spoar-package}
 \title{spoar: SIMD Partial Order Alignment in R}
 \description{
-SPOA is a C++ library for fast alignment and consensus generation
-    of closely related sequences. It allows local, global, and semi-global
-    (overlap) alignment, using linear, affine, or convex gap penalties, and can
-    also weight by quality scores. SPOAR is an R wrapper for SPOA.
+SPOA is a C++ library for fast alignment and consensus generation of closely related sequences. It allows local, global, and semi-global (overlap) alignment, using linear, affine, or convex gap penalties, and can also weight by quality scores. SPOAR is an R wrapper for SPOA.
 }
 \seealso{
 Useful links:

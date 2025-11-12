@@ -5,8 +5,13 @@
 
 using namespace Rcpp;
 
+#ifdef RCPP_USE_GLOBAL_ROSTREAM
+Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
+Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
+#endif
+
 // spoa_consensus
-String spoa_consensus(std::vector<std::string> seq, std::string algorithm, int m, int n, int g, int e, int q, int c, std::vector<std::uint32_t> w);
+Rcpp::String spoa_consensus(std::vector<std::string> seq, std::string algorithm, int m, int n, int g, int e, int q, int c, std::vector<std::uint32_t> w);
 RcppExport SEXP _spoar_spoa_consensus(SEXP seqSEXP, SEXP algorithmSEXP, SEXP mSEXP, SEXP nSEXP, SEXP gSEXP, SEXP eSEXP, SEXP qSEXP, SEXP cSEXP, SEXP wSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -25,7 +30,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // spoa_consensus_dblqual
-String spoa_consensus_dblqual(std::vector<std::string> seq, std::vector<std::vector<std::double_t>> qual, std::string algorithm, int m, int n, int g, int e, int q, int c, std::vector<std::uint32_t> w);
+Rcpp::String spoa_consensus_dblqual(std::vector<std::string> seq, std::vector<std::vector<std::double_t>> qual, std::string algorithm, int m, int n, int g, int e, int q, int c, std::vector<std::uint32_t> w);
 RcppExport SEXP _spoar_spoa_consensus_dblqual(SEXP seqSEXP, SEXP qualSEXP, SEXP algorithmSEXP, SEXP mSEXP, SEXP nSEXP, SEXP gSEXP, SEXP eSEXP, SEXP qSEXP, SEXP cSEXP, SEXP wSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -45,7 +50,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // spoa_consensus_intqual
-String spoa_consensus_intqual(std::vector<std::string> seq, std::vector<std::vector<std::uint32_t>> qual, std::string algorithm, int m, int n, int g, int e, int q, int c, std::vector<std::uint32_t> w);
+Rcpp::String spoa_consensus_intqual(std::vector<std::string> seq, std::vector<std::vector<std::uint32_t>> qual, std::string algorithm, int m, int n, int g, int e, int q, int c, std::vector<std::uint32_t> w);
 RcppExport SEXP _spoar_spoa_consensus_intqual(SEXP seqSEXP, SEXP qualSEXP, SEXP algorithmSEXP, SEXP mSEXP, SEXP nSEXP, SEXP gSEXP, SEXP eSEXP, SEXP qSEXP, SEXP cSEXP, SEXP wSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -123,6 +128,25 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// spoa_graph
+Rcpp::List spoa_graph(std::vector<std::string> seq, std::string algorithm, int m, int n, int g, int e, int q, int c, std::vector<std::uint32_t> w);
+RcppExport SEXP _spoar_spoa_graph(SEXP seqSEXP, SEXP algorithmSEXP, SEXP mSEXP, SEXP nSEXP, SEXP gSEXP, SEXP eSEXP, SEXP qSEXP, SEXP cSEXP, SEXP wSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< std::vector<std::string> >::type seq(seqSEXP);
+    Rcpp::traits::input_parameter< std::string >::type algorithm(algorithmSEXP);
+    Rcpp::traits::input_parameter< int >::type m(mSEXP);
+    Rcpp::traits::input_parameter< int >::type n(nSEXP);
+    Rcpp::traits::input_parameter< int >::type g(gSEXP);
+    Rcpp::traits::input_parameter< int >::type e(eSEXP);
+    Rcpp::traits::input_parameter< int >::type q(qSEXP);
+    Rcpp::traits::input_parameter< int >::type c(cSEXP);
+    Rcpp::traits::input_parameter< std::vector<std::uint32_t> >::type w(wSEXP);
+    rcpp_result_gen = Rcpp::wrap(spoa_graph(seq, algorithm, m, n, g, e, q, c, w));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_spoar_spoa_consensus", (DL_FUNC) &_spoar_spoa_consensus, 9},
@@ -131,6 +155,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_spoar_spoa_align", (DL_FUNC) &_spoar_spoa_align, 9},
     {"_spoar_spoa_align_dblqual", (DL_FUNC) &_spoar_spoa_align_dblqual, 10},
     {"_spoar_spoa_align_intqual", (DL_FUNC) &_spoar_spoa_align_intqual, 10},
+    {"_spoar_spoa_graph", (DL_FUNC) &_spoar_spoa_graph, 9},
     {NULL, NULL, 0}
 };
 

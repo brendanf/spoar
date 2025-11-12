@@ -25,3 +25,22 @@ spoa_align_intqual <- function(seq, qual, algorithm, m, n, g, e, q, c, w) {
     .Call(`_spoar_spoa_align_intqual`, seq, qual, algorithm, m, n, g, e, q, c, w)
 }
 
+#' Generate SPOA graph from sequences
+#'
+#'
+#' @param seq (`character` vector) sequences to be aligned
+#' @param algorithm (`character` string) alignment algorithm: "local", "global",
+#' or "semi.global"
+#' @param m (`integer`) match score
+#' @param n (`integer`) mismatch score
+#' @param g (`integer`) gap open penalty
+#' @param e (`integer`) gap extend penalty
+#' @param q (`integer`) second gap open penalty (for convex gap model)
+#' @param c (`integer`) second gap extend penalty (for convex gap model)
+#' @param w (`integer` vector) weights for each sequence
+#'
+#' @return A list with two data frames: nodes and edges of the SPOA graph
+spoa_graph <- function(seq, algorithm, m, n, g, e, q, c, w) {
+    .Call(`_spoar_spoa_graph`, seq, algorithm, m, n, g, e, q, c, w)
+}
+

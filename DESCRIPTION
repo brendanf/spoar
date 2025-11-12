@@ -1,7 +1,7 @@
 Package: spoar
 Title: SIMD Partial Order Alignment in R
-Version: 0.99.3
-Date: 2021-05-08
+Version: 0.99.4
+Date: 2025-11-12
 Authors@R:
     c(
         person(given = "Brendan",
@@ -28,7 +28,7 @@ biocViews:
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.1.1
+RoxygenNote: 7.3.2
 Imports:
     assertthat,
     methods,
